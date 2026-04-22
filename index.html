@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Crim Law 📚 — Columbia 1L</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --pink: #f2a7bb;
+    --pink-light: #fde8ef;
+    --pink-mid: #f7c5d3;
+    --sage: #8aab8e;
+    --sage-light: #e4efe5;
+    --lavender: #b8a9d9;
+    --lavender-light: #ede8f7;
+    --peach: #f4b892;
+    --peach-light: #fdeee3;
+    --white: #ffffff;
+    --off-white: #fafaf8;
+    --text: #2d2d2d;
+    --text-light: #6b6b6b;
+    --border: #ebebeb;
+    --sidebar-w: 270px;
+    --tab-pink: #f2a7bb;
+    --tab-sage: #8aab8e;
+    --tab-lavender: #b8a9d9;
+    --tab-peach: #f4b892;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    padding: 28px 20px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .sidebar-sub {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .sidebar-nav { padding: 12px 0 20px; }
+
+  .nav-section {
+    padding: 10px 20px 4px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 20px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--text);
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: var(--off-white); }
+
+  .nav-item.active {
+    border-left-color: var(--pink);
+    background: var(--pink-light);
+    font-weight: 600;
+    color: #c2566e;
+  }
+
+  .nav-item .emoji { font-size: 1rem; min-width: 20px; }
+
+  .nav-item.coming-soon {
+    opacity: 0.4;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .nav-item .badge {
+    margin-left: auto;
+    font-size: 0.6rem;
+    background: var(--sage-light);
+    color: var(--sage);
+    border-radius: 20px;
+    padding: 2px 7px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .page-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 40px 24px;
+  }
+
+  .page-breadcrumb {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .page-desc {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: var(--text-light);
+    max-width: 650px;
+  }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    padding: 20px 40px 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 10px 18px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-light);
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+    margin-bottom: -1px;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active[data-tab="checklist"] { color: #c2566e; border-bottom-color: var(--tab-pink); }
+  .tab-btn.active[data-tab="cases"] { color: #4a7e4e; border-bottom-color: var(--tab-sage); }
+  .tab-btn.active[data-tab="hypos"] { color: #6251a0; border-bottom-color: var(--tab-lavender); }
+  .tab-btn.active[data-tab="mpc"] { color: #b5621e; border-bottom-color: var(--tab-peach); }
+
+  /* ── CONTENT AREA ── */
+  .content-area {
+    padding: 32px 40px;
+    max-width: 900px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card.pink { border-left: 4px solid var(--pink); }
+  .card.sage { border-left: 4px solid var(--sage); }
+  .card.lavender { border-left: 4px solid var(--lavender); }
+  .card.peach { border-left: 4px solid var(--peach); }
+
+  .card-title.pink { color: #b84d67; }
+  .card-title.sage { color: #4a7e4e; }
+  .card-title.lavender { color: #6251a0; }
+  .card-title.peach { color: #a0511d; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "☐";
+    color: var(--pink);
+    font-size: 1rem;
+    min-width: 18px;
+  }
+
+  .rule-block {
+    background: var(--pink-light);
+    border-left: 3px solid var(--pink);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  .rule-block.sage {
+    background: var(--sage-light);
+    border-left-color: var(--sage);
+  }
+
+  .rule-block.lavender {
+    background: var(--lavender-light);
+    border-left-color: var(--lavender);
+  }
+
+  .rule-block.peach {
+    background: var(--peach-light);
+    border-left-color: var(--peach);
+  }
+
+  /* ── CASE BOX ── */
+  .case-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .case-header {
+    background: var(--sage-light);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .case-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d4a30;
+  }
+
+  .case-citation {
+    font-size: 0.75rem;
+    color: var(--text-light);
+  }
+
+  .case-toggle {
+    font-size: 0.9rem;
+    color: var(--sage);
+    transition: transform 0.2s;
+  }
+
+  .case-body {
+    padding: 18px;
+    display: none;
+    background: var(--white);
+  }
+
+  .case-box.open .case-body { display: block; }
+  .case-box.open .case-toggle { transform: rotate(180deg); }
+
+  .case-row {
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+
+  .case-label {
+    font-weight: 600;
+    color: var(--sage);
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .jl-note {
+    background: var(--lavender-light);
+    border-left: 3px solid var(--lavender);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 0.83rem;
+    line-height: 1.65;
+  }
+
+  .jl-note strong { color: #6251a0; }
+
+  /* ── HYPO BOX ── */
+  .hypo-box {
+    border: 1px solid var(--lavender);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .hypo-header {
+    background: var(--lavender-light);
+    padding: 12px 18px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #4a3a80;
+  }
+
+  .hypo-body { padding: 16px 18px; background: var(--white); }
+
+  .hypo-q {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .answer-toggle {
+    background: none;
+    border: 1px solid var(--lavender);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: #6251a0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .answer-toggle:hover { background: var(--lavender-light); }
+
+  .answer-text {
+    display: none;
+    margin-top: 12px;
+    background: var(--lavender-light);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .answer-text.visible { display: block; }
+
+  /* ── MPC TEXT ── */
+  .mpc-block {
+    background: var(--peach-light);
+    border: 1px solid var(--peach);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .mpc-section {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #a0511d;
+    margin-bottom: 10px;
+  }
+
+  .mpc-text {
+    font-size: 0.85rem;
+    line-height: 1.85;
+    color: var(--text);
+    white-space: pre-line;
+  }
+
+  .mpc-sub {
+    margin-left: 20px;
+    font-size: 0.84rem;
+    line-height: 1.8;
+  }
+
+  /* ── HOMEPAGE ── */
+  #home-panel {
+    padding: 40px;
+    max-width: 780px;
+  }
+
+  .home-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .home-sub {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .topic-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 18px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .topic-card:hover {
+    border-color: var(--pink);
+    box-shadow: 0 4px 16px rgba(242,167,187,0.2);
+    transform: translateY(-1px);
+  }
+
+  .topic-card .tc-emoji { font-size: 1.6rem; margin-bottom: 8px; }
+  .topic-card .tc-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .topic-card .tc-status {
+    font-size: 0.72rem;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  .topic-card.locked .tc-status { color: #bbb; }
+  .topic-card.locked { opacity: 0.55; pointer-events: none; }
+
+  /* ── UTILITIES ── */
+  .tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+
+  .tag-pink { background: var(--pink-light); color: #c2566e; }
+  .tag-sage { background: var(--sage-light); color: #4a7e4e; }
+  .tag-lav { background: var(--lavender-light); color: #6251a0; }
+  .tag-peach { background: var(--peach-light); color: #a0511d; }
+
+  h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 18px 0 8px;
+    color: var(--text);
+  }
+
+  p { font-size: 0.86rem; line-height: 1.7; margin-bottom: 10px; }
+
+  /* ── MOBILE ── */
+  #menu-toggle {
+    display: none;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 200;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  @media (max-width: 768px) {
+    #sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.25s;
+    }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    #menu-toggle { display: block; }
+    .page-header { padding: 60px 20px 20px; }
+    .tab-bar { padding: 0 20px; }
+    .content-area { padding: 20px; }
+    #home-panel { padding: 60px 20px 30px; }
+    .topic-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── NUMBER BULLETS ── */
+  ol.styled {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+  }
+  ol.styled li {
+    counter-increment: step;
+    padding: 7px 0 7px 36px;
+    position: relative;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    border-bottom: 1px solid var(--border);
+  }
+  ol.styled li:last-child { border-bottom: none; }
+  ol.styled li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 7px;
+    background: var(--pink-light);
+    color: #c2566e;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  /* sub-indent */
+  .indent { margin-left: 20px; }
+  .indent li { font-size: 0.83rem; }
+</style>
+</head>
+<body>
+
+<button id="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title">Criminal Law 📚</div>
+    <div class="sidebar-sub">Columbia Law · Spring 2026 · Liebman</div>
+  </div>
+  <div class="sidebar-nav">
+
+    <div class="nav-section">Overview</div>
+    <a class="nav-item active" onclick="showPage('home')" href="#">
+      <span class="emoji">🏠</span> Home
+    </a>
+
+    <div class="nav-section">General Part</div>
+    <a class="nav-item" onclick="showPage('actus')" href="#">
+      <span class="emoji">🦾</span> Actus Reus
+      <span class="badge">✓</span>
+    </a>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">🧠</span> Mens Rea
+    </a>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">🔗</span> Causation
+    </a>
+
+    <div class="nav-section">Homicide</div>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">⚖️</span> Murder (CL + MPC)
+    </a>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">💔</span> Manslaughter / EED
+    </a>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">🔥</span> Felony Murder
+    </a>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">💀</span> Death Penalty
+    </a>
+
+    <div class="nav-section">Defenses</div>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">🛡️</span> Self-Defense
+    </a>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">⛈️</span> Necessity &amp; Duress
+    </a>
+
+    <div class="nav-section">Inchoate + Complicity</div>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">🎯</span> Attempt
+    </a>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">👥</span> Accomplice Liability
+    </a>
+
+    <div class="nav-section">Other</div>
+    <a class="nav-item coming-soon" href="#">
+      <span class="emoji">🚫</span> Sexual Assault
+    </a>
+
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- HOME PAGE -->
+  <div id="home-panel">
+    <div class="home-greeting">Welcome back 👋</div>
+    <p class="home-sub">Columbia Law · Criminal Law · Prof. Liebman · Spring 2026<br>
+    All content is verbatim from your class notes, slides, transcripts, and TA sessions. Click a topic to begin. Topics with a ✓ badge are fully populated.</p>
+
+    <div class="topic-grid">
+      <a class="topic-card" onclick="showPage('actus')" href="#">
+        <div class="tc-emoji">🦾</div>
+        <div class="tc-name">Actus Reus</div>
+        <div class="tc-status">✅ Ready</div>
+      </a>
+      <div class="topic-card locked">
+        <div class="tc-emoji">🧠</div>
+        <div class="tc-name">Mens Rea</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+      <div class="topic-card locked">
+        <div class="tc-emoji">🔗</div>
+        <div class="tc-name">Causation</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+      <div class="topic-card locked">
+        <div class="tc-emoji">⚖️</div>
+        <div class="tc-name">Murder</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+      <div class="topic-card locked">
+        <div class="tc-emoji">💔</div>
+        <div class="tc-name">Manslaughter</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+      <div class="topic-card locked">
+        <div class="tc-emoji">🔥</div>
+        <div class="tc-name">Felony Murder</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+      <div class="topic-card locked">
+        <div class="tc-emoji">💀</div>
+        <div class="tc-name">Death Penalty</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+      <div class="topic-card locked">
+        <div class="tc-emoji">🛡️</div>
+        <div class="tc-name">Self-Defense</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+      <div class="topic-card locked">
+        <div class="tc-emoji">⛈️</div>
+        <div class="tc-name">Necessity &amp; Duress</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+      <div class="topic-card locked">
+        <div class="tc-emoji">🎯</div>
+        <div class="tc-name">Attempt</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+      <div class="topic-card locked">
+        <div class="tc-emoji">👥</div>
+        <div class="tc-name">Accomplice Liability</div>
+        <div class="tc-status">Coming soon</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTUS REUS PAGE -->
+  <div id="actus-panel" style="display:none;">
+
+    <div class="page-header">
+      <div class="page-breadcrumb">General Part</div>
+      <div class="page-title">🦾 Actus Reus</div>
+      <p class="page-desc">The physical or external portion of the crime. Criminal liability requires a voluntary act (or qualifying omission). Without it, there is no crime — no matter the mental state.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="checklist" onclick="switchTab('actus','checklist')">✅ MPC Checklist</button>
+      <button class="tab-btn" data-tab="cases" onclick="switchTab('actus','cases')">📝 Common Law + Cases</button>
+      <button class="tab-btn" data-tab="hypos" onclick="switchTab('actus','hypos')">💪 Hypos / Practice</button>
+      <button class="tab-btn" data-tab="mpc" onclick="switchTab('actus','mpc')">📖 MPC Verbatim</button>
+    </div>
+
+    <div class="content-area">
+
+      <!-- TAB 1: CHECKLIST -->
+      <div class="tab-panel active" id="actus-checklist">
+
+        <div class="card pink">
+          <div class="card-title pink">✅ Step 1 — Is there a Voluntary Act?</div>
+          <ul class="checklist">
+            <li>Identify the specific conduct the prosecution is relying upon.</li>
+            <li>Ask: Is the act a voluntary, outward manifestation of a choice? (MPC §2.01(1))</li>
+            <li>Check: Does it fall within any of the four categories of <em>non-voluntary</em> acts?</li>
+          </ul>
+          <div class="rule-block">
+            <strong>Non-voluntary acts under MPC §2.01(2):</strong><br>
+            (a) reflex or convulsion<br>
+            (b) bodily movement while unconscious or asleep<br>
+            (c) conduct during hypnosis or resulting from hypnotic suggestion<br>
+            (d) a bodily movement that otherwise is not a product of the effort or determination of the actor, either conscious or habitual
+          </div>
+          <ul class="checklist">
+            <li>If act is involuntary on its face → "Open up the time frame": was there an earlier voluntary act that created the risk? (Decina, Grant, Powell)</li>
+            <li>Consider: How close in time/place was the prior voluntary act? Is it specific and identifiable? (Robinson vs. Powell distinction)</li>
+            <li>Consider: Did a third party or government intervene to produce the act? → May break the causal chain (Martin, Newton).</li>
+          </ul>
+        </div>
+
+        <div class="card pink">
+          <div class="card-title pink">✅ Step 2 — Status Crimes</div>
+          <ul class="checklist">
+            <li>Is the statute punishing a <em>status</em> or <em>condition</em> rather than an act?</li>
+            <li>Look at statutory language: passive voice → possible status problem (Robinson, Powell).</li>
+            <li>Active voice → stronger act signal (Martin: "appear in public and make a disturbance").</li>
+            <li>Can we identify a recent, specific, voluntary act that created or continued the status? → If yes, conviction may stand (Powell, Decina, Grant, Grants Pass majority).</li>
+            <li>If precipitating act is hazy, nebulous, unspecified, remote in time/place, or unclear if in jurisdiction → status conviction may be unconstitutional (Robinson).</li>
+          </ul>
+          <div class="rule-block">
+            <strong>Key principle:</strong> Voluntariness cases turn on — Can we identify a specific, recent, voluntary act? Or are we punishing a condition whose origins are vague and temporally remote?
+          </div>
+        </div>
+
+        <div class="card pink">
+          <div class="card-title pink">✅ Step 3 — Possession Crimes</div>
+          <ul class="checklist">
+            <li>Possession is an act under MPC §2.01(4) if: possessor <em>knowingly procured or received</em> the thing possessed, OR was aware of control for a sufficient period to have been able to terminate possession.</li>
+            <li>Actual possession: item on person (clearest case).</li>
+            <li>Constructive possession: power + intent to exercise control over item not in immediate physical possession (Maldonado).</li>
+            <li>Joint possession: power diluted by others, still possible (Maldonado).</li>
+            <li>If someone slips item into defendant's pocket → no knowing procurement → no act yet. If defendant then discovers it and keeps it → knowing possession for sufficient period → possession as act.</li>
+          </ul>
+        </div>
+
+        <div class="card pink">
+          <div class="card-title pink">✅ Step 4 — Omission Crimes</div>
+          <ul class="checklist">
+            <li>An omission satisfies actus reus <em>only</em> when: (1) a legal duty exists AND (2) it could have been fulfilled (MPC §2.01(3), Jones).</li>
+            <li>Check the four sources of legal duty (Jones v. United States):</li>
+          </ul>
+          <ol class="styled">
+            <li>A statute explicitly imposes a duty of care for the victim.</li>
+            <li>A status relationship to the victim (parent/child; close blood relationship). Compare: no duty to mistress (Beardsley).</li>
+            <li>A contractual duty of care (babysitter, lifeguard).</li>
+            <li>Voluntary assumption of care of a helpless victim + secluding the victim from others who could render aid.</li>
+          </ol>
+          <ul class="checklist" style="margin-top:10px">
+            <li>The jury cannot invent a duty as a matter of sympathy — the court must identify a legally recognized duty category (Jones).</li>
+            <li>More likely to find duty if beneficiary is vulnerable, injured, or made dependent by defendant.</li>
+            <li>Consider: Did earlier voluntary acts supply the "act" component? (Jones: opening up the time frame to when Jones first assumed care of child).</li>
+            <li>Possible fifth duty category: crime, fraud, or tort? (Cali — possible contractual duty via insurance contract).</li>
+          </ul>
+        </div>
+
+        <div class="card pink">
+          <div class="card-title pink">✅ Three Kinds of Acts Justifying Conviction</div>
+          <ol class="styled">
+            <li>A voluntary, outward manifestation of a choice more or less immediately to create a risk or harm targeted by the legislature — typically acts interfering with another's autonomy.</li>
+            <li>An outward manifestation of a choice to become responsible for another person, followed by an omission to carry out that duty, creating the targeted risk or harm.</li>
+            <li>A choice embedded in an earlier, more temporally remote, set of acts or omissions that predictably led to an involuntary-seeming harmful outcome (opening up the time frame).</li>
+          </ol>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: CASES -->
+      <div class="tab-panel" id="actus-cases">
+
+        <div class="card sage">
+          <div class="card-title sage">📝 Common Law Background</div>
+          <p>Criminal liability requires a voluntary act (or omission) that manifests a choice to commit the wrong or create the harm/risk identified by the legislature.</p>
+          <div class="rule-block sage"><strong>Rationale:</strong> This is not just about voluntariness in a narrow sense — it's about: Preventing punishment of status; Preventing preventive detention; Preventing punishment too early; But also not waiting until harm is complete.</div>
+          <p><strong>Statutory framing &amp; passive voice:</strong> Robinson &amp; Powell statutes use passive voice ("being addicted," "being found drunk"). Martin uses active language — "appear in public and make disturbance." Passive voice signals status problems. Active voice signals act requirement.</p>
+        </div>
+
+        <!-- Martin -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">Martin v. State</div>
+              <div class="case-citation">Alabama Court of Appeals</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Facts</span>
+              Martin got noisily drunk at home. Police were called and arrested him, evidently for "drunk and disorderly." The police took him out on the street on his way to jail, where he loudly cussed them out. Martin is charged with and convicted of the more serious offense of "drunk and disorderly in a public place."
+            </div>
+            <div class="case-row">
+              <span class="case-label">Holding</span>
+              Conviction reversed. The state cannot manufacture the act element by moving you.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Reasoning</span>
+              The forcible intervention of a third party (the police) breaks the causal chain between his earlier drinking and being on the street. The government carried him out and then charged him for being where the government deposited him.
+            </div>
+            <div class="jl-note">
+              <strong>JL Commentary:</strong> Martin is more like Newton: third-party intervention, ending up in a place you didn't choose. But you can imagine facts where it starts to look more like Decina and Grant. Hypo 1: If the bouncer threw him out of a bar — different, because he got himself to the bar and put himself in a position where if he got drunk, it was foreseeable he'd be forced outside. Hypo 2: If he had been arrested five times before — also different, because foreknowledge makes the outcome foreseeable, and the earlier drinking counts more as the responsible "setup" act.
+            </div>
+          </div>
+        </div>
+
+        <!-- Robinson -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">Robinson v. California</div>
+              <div class="case-citation">U.S. Supreme Court</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Holding</span>
+              You cannot criminalize "being addicted." Status ≠ act.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Reasoning</span>
+              If we allowed status to suffice, the government could identify "dangerous" individuals and detain them preemptively. The act requirement blocks that. In Robinson, the precipitating act is hazy, nebulous, unspecified, far away in time/place — unclear if even in the jurisdiction.
+            </div>
+            <div class="jl-note">
+              <strong>JL Commentary:</strong> Robinson is framed not just as a voluntariness case but as an act case. We know so little about what Robinson did and when and where — what it seems to convey is we're punishing him for the status.
+            </div>
+          </div>
+        </div>
+
+        <!-- Powell -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">Powell v. Texas</div>
+              <div class="case-citation">U.S. Supreme Court</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Facts</span>
+              Powell convicted of public drunkenness. Powell claims he's an alcoholic; he can't help drinking wherever he is → so the court is really punishing his status.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Holding</span>
+              Conviction affirmed (White's controlling opinion). 4 justices agree with Powell (can't convict). 4 say constitutional (convicted for being in public, not status). White agrees with Powell's basic view but still affirms conviction on narrow grounds → his opinion controls.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Reasoning (White)</span>
+              Opens up the time frame: even if he couldn't stop drinking, he could take precautions not to end up in public. Nothing in record shows he couldn't drink in private or that he was so inebriated he lost control before reaching the street. So the ACT here is a failure to take precaution.
+            </div>
+            <div class="jl-note">
+              <strong>JL Commentary:</strong> Key distinction between Powell and Robinson under Justice White — difference in degree not kind. In Robinson, precipitating acts are nebulous, unspecified, far away in time/place. In Powell, you can point to moments where precautions were feasible shortly before arrest — specific to time/place/manner. This becomes clearer comparing Decina and Grant to Robinson: they are "cleaner" because you can pinpoint the voluntary step.<br><br>
+              <strong>Powell Hypo:</strong> Imagine Powell went into a bar in eastern NM, on the border with TX, got drunk losing control, then stumbled out the bar's side door onto a TX alley where he was arrested. Can Powell constitutionally be convicted? JL: Yes, because he failed to take precautions against ending up in TX publicly drunk.
+            </div>
+          </div>
+        </div>
+
+        <!-- Decina -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">People v. Decina</div>
+              <div class="case-citation">NY Court of Appeals (1956)</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Takeaway</span>
+              Actions taken prior to involuntary actions that put one at risk of harmful behavior can still count as voluntary acts → opening up the time frame.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Facts</span>
+              Decina had an epileptic seizure while driving; car struck 4 girls.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Procedural History</span>
+              Trial rejected Decina's demurrer to the charge of "criminal negligence in the operation of a motor vehicle resulting in death."
+            </div>
+            <div class="case-row">
+              <span class="case-label">Holding</span>
+              Trial court was correct, even though Decina's epileptic seizure was involuntary — recklessly causing death, looking for an act that occurred prior to the act that caused harm.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Reasoning</span>
+              Decina's awareness of condition + disregard of consequences ⇒ liable for culpable negligence, similar to drunkenness.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Concurrence (Desmond)</span>
+              Court's view that Decina could negligently risk his own medical emergency imposed unfair burdens on laypeople to anticipate both medical risks and legal consequences of their illnesses.
+            </div>
+            <div class="jl-note">
+              <strong>JL Commentary:</strong> Decina voluntarily driving knowing seizure risk. Grant going to bar, drinking, increasing seizure likelihood. The seizure itself may be involuntary. But the earlier risk-creating act is voluntary. In both cases we don't have to open up the time frame very far to get to a point not long before the harm where precautions were feasible and were not taken.
+            </div>
+          </div>
+        </div>
+
+        <!-- Grants Pass -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">City of Grants Pass v. Johnson</div>
+              <div class="case-citation">SCOTUS (2024)</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Issue</span>
+              Does punishing unhoused persons for sleeping in public violate Robinson? Or is it more like Powell?
+            </div>
+            <div class="case-row">
+              <span class="case-label">Holding (Gorsuch Majority)</span>
+              City ordinance upheld. Gorsuch relies on the four-person plurality opinion by Justice Marshall in Powell — the defendant is punished for conduct, not status. Sleeping in public is conduct. The city is not punishing homelessness; it is punishing sleeping outside. An overt act of sleeping on the street is enough.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Gorsuch Reasoning</span>
+              Majority discusses availability of shelter beds and alternatives. If the defendant could have taken feasible precautions, then the act is voluntary. BUT: Gorsuch does not actually perform the individualized analysis — does not determine whether Johnson personally had a bed available or could have taken feasible precautions.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Sotomayor Dissent</span>
+              Treats this closer to the dissent in Powell and Robinson — criminalizing sleeping in public when you are homeless is effectively criminalizing status. Homelessness as closer to Robinson: cause of homelessness is obscure, status-like.
+            </div>
+            <div class="jl-note">
+              <strong>JL Commentary:</strong> Grants Pass sits between Robinson and Powell. The Court did not clarify facts sufficiently — they assumed voluntariness. Professor's critique: Why not adjudicate the facts rather than making assumptions? The Court resolved this in a relatively unclear way. Lower courts were split prior. SCOTUS resolves relatively inconclusively — majority treated street sleeping as a situation where they could have found a place to sleep, "her choice was a choice to be on the street rather than the bed."
+            </div>
+          </div>
+        </div>
+
+        <!-- Maldonado -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">United States v. Maldonado</div>
+              <div class="case-citation">Court of Appeals, First Circuit (1994)</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Facts</span>
+              Jury convicted Maldonado of possession of cocaine with intent to distribute. Maldonado appeals, arguing evidence was insufficient to support conviction.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Holding</span>
+              Affirm trial court.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Reasoning</span>
+              "Possession" under U.S.C. §841(a)(1) is not limited to actual and immediate physical control. A defendant may be convicted under the theory of "constructive possession" when he or she has both the power and intent to exercise control over an object not in one's "actual" possession. With respect to power, Zavala had effective access to Palestino's room and was free to return there to take the drugs. Although Santos had not been paid and might have equal control, Zavala could nevertheless be convicted under the doctrine of joint possession. Power diluted ⇒ joint possession. As for intent, Zavala's intent to participate in the storage and transfer of the cocaine is established by his assurances to Santos, telephone calls between Zavala and Palestino, and Zavala's proposal that the drugs be temporarily stored in another room — an intent to transfer and store amounts to an intent to control.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Dissent (Coffin)</span>
+              Drugs not paid for; Zavala not intended recipient; refusal to transfer.
+            </div>
+            <div class="jl-note">
+              <strong>JL Commentary:</strong> Maldonado shows how far possession can stretch — even imputing possession when item isn't in your "hot little hands." The act requirement can be broadened significantly through possession doctrine.
+            </div>
+          </div>
+        </div>
+
+        <!-- Jones -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">Jones v. United States</div>
+              <div class="case-citation">U.S. Court of Appeals, D.C. Circuit (1962)</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Facts</span>
+              Jones charged for involuntary manslaughter (reckless killing) for failure to perform legal duty of care of Anthony Green, which failure resulted in his death. Jones's appeals: (1) Insufficient evidence as a matter of law to warrant jury finding of breach of care; (2) Trial court committed error in failing to instruct jury that it must find Jones was under legal obligation to provide food/necessities to Anthony before finding her guilty of manslaughter.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Procedural History</span>
+              District court: convicted Jones but not Shirley Green.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Holding</span>
+              Reverse based on #2.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Reasoning</span>
+              Rule: Jury must find beyond a reasonable doubt that Jones was under legal duty to supply food/necessities to Anthony Lee. Source: People v. Beardsley — must not be a mere moral obligation; must be imposed by law or by contract. Omission to perform the duty must be the immediate and direct cause of death. Four situations of duty: (1) statute; (2) status relationship; (3) contractual duty of care; (4) voluntarily assumed care of another and secluded helpless person as to prevent others from rendering aid. The jury cannot invent a duty as a matter of sympathy. The court must identify a legally recognized duty category. In Jones, the problem was that the jury wasn't properly instructed on these categories — they were allowed to decide "duty" as a matter of fact.
+            </div>
+            <div class="jl-note">
+              <strong>JL Commentary:</strong> There was no statute in D.C. explicitly imposing parental duty here, so we turn to common law. Opening up the time frame ⇒ need to find that Jones took a duty to take care of the baby. Malnutrition is a process over time. So the relevant period includes: days of not feeding, days of not seeking help, days of allowing deterioration. If Jones voluntarily assumed care, voluntarily prevented others from helping, voluntarily continued to withhold care, then those earlier voluntary acts supply the "act" component.<br><br>
+              Causation: But-for causation satisfied. If she had fed him or taken him to a hospital, he would not have died. Omissions don't break causation if there is a duty. Without duty, omission is not legally causal. With duty, omission becomes legally equivalent to an act.<br><br>
+              Recklessness: Was she aware of substantial risk? Was malnutrition obvious? Did deterioration make the risk visible? Recklessness could be satisfied if she consciously disregarded the risk of death. So: Omission + duty + recklessness + causation = homicide.
+            </div>
+          </div>
+        </div>
+
+        <!-- Beardsley -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">People v. Beardsley</div>
+              <div class="case-citation">Michigan Supreme Court (1907)</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Facts</span>
+              Beardsley having affair with Burns. Burns voluntarily ingests morphine. Alcohol is also involved. Beardsley knows mixing them is dangerous. Burns becomes ill. He moves her to the basement (to avoid wife seeing). He does not call doctor. She dies. Convicted → reversed.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Holding</span>
+              Reversed — no qualifying legal duty.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Reasoning</span>
+              Beardsley did not have an established duty to care for his mistress who he knew had taken drugs likely to cause overdose. Therefore, he could not be convicted because he did not fall into one of the four categories. Must not be a mere moral obligation — must be imposed by law or by contract.
+            </div>
+            <div class="jl-note">
+              <strong>JL Commentary — Possible duty-creating acts analyzed:</strong><br>
+              A. Invited Burns into his home<br>
+              B. Knew Burns's acts were dangerous to her health<br>
+              C. Assumed responsibility over Burns, moving her to Skoba's room (Jones category 4)<br>
+              D. Was at fault, given drinking, adultery (illegal at time)<br>
+              E. Created quasi-marital relationship of mutual care (Jones categories 2, 4)<br><br>
+              Why does Beardsley get out? No qualifying legal duty. The law is more willing to find a duty if the beneficiary of the alleged duty is a vulnerable person — the young Anthony Green in Jones, the injured victim of a car crash — but not a consenting adult like Blanche Burns.<br><br>
+              Note: His being incapacitated does not play into the case — he was responsible for his incapacitation. If that's his argument for why he should get out of it, it's not going to work because you open up the time frame and he caused it. He brought her into the home, he was willing to commit adultery, he was willing to drink with her.
+            </div>
+          </div>
+        </div>
+
+        <!-- Cali -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">Commonwealth v. Cali</div>
+              <div class="case-citation">Massachusetts Supreme Judicial Court (1923)</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Facts</span>
+              Cali started a fire absent proof that he did so intentionally, illegally, or tortuously. After starting it, he omitted to get help putting it out, deciding to let it burn and collect on his insurance. He was convicted of burning down a building with the intent to injure an insurance company. He claimed on appeal that there was no culpable act or omission.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Holding</span>
+              Massachusetts Supreme Judicial Court upheld his conviction.
+            </div>
+            <div class="case-row">
+              <span class="case-label">Reasoning</span>
+              One explanation is that the insurance contract created a contractual duty to prevent unnecessary loss to the insurer (Jones category 3).
+            </div>
+            <div class="jl-note">
+              <strong>JL — Cali vs. Proctor vs. Beardsley comparison:</strong><br>
+              <table style="font-size:0.78rem;border-collapse:collapse;width:100%;margin-top:6px">
+                <tr style="font-weight:600;border-bottom:1px solid #ddd">
+                  <td style="padding:4px 8px;"></td>
+                  <td style="padding:4px 8px;">Proctor</td>
+                  <td style="padding:4px 8px;">Beardsley</td>
+                  <td style="padding:4px 8px;">Cali</td>
+                </tr>
+                <tr style="border-bottom:1px solid #eee">
+                  <td style="padding:4px 8px;font-weight:600">Lawful action</td>
+                  <td style="padding:4px 8px">Own a home</td>
+                  <td style="padding:4px 8px">Drink with Burns</td>
+                  <td style="padding:4px 8px">Accidentally start fire</td>
+                </tr>
+                <tr style="border-bottom:1px solid #eee">
+                  <td style="padding:4px 8px;font-weight:600">Mental state</td>
+                  <td style="padding:4px 8px">Intent to sell liquor there</td>
+                  <td style="padding:4px 8px">Advertence to life-threatening danger</td>
+                  <td style="padding:4px 8px">Intent to get insurance co. to compensate</td>
+                </tr>
+                <tr>
+                  <td style="padding:4px 8px;font-weight:600">Omission</td>
+                  <td style="padding:4px 8px">Sell the house</td>
+                  <td style="padding:4px 8px">Get medical help</td>
+                  <td style="padding:4px 8px">Call fire dept.</td>
+                </tr>
+              </table>
+              <br>Possible fifth duty category emerging: crime, fraud, tort?
+            </div>
+          </div>
+        </div>
+
+        <!-- Baker-Krofft -->
+        <div class="case-box" onclick="toggleCase(this)">
+          <div class="case-header">
+            <div>
+              <div class="case-name">State v. Baker-Krofft</div>
+              <div class="case-citation">Oregon Supreme Court (2010)</div>
+            </div>
+            <div class="case-toggle">▼</div>
+          </div>
+          <div class="case-body">
+            <div class="case-row">
+              <span class="case-label">Holding</span>
+              Statute punishing parents for "failure to provide… physical care" did not create duty to prevent all types of possible future harm, and so did not apply to hoarder parents.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 3: HYPOS -->
+      <div class="tab-panel" id="actus-hypos">
+
+        <div class="card lavender">
+          <div class="card-title lavender">💪 From Class Slides &amp; TA Sessions</div>
+          <p style="font-size:0.82rem;color:var(--text-light)">These hypos are drawn directly from Prof. Liebman's slides and TA Review Sessions. Click "Show Answer" to reveal the analysis.</p>
+        </div>
+
+        <div class="hypo-box">
+          <div class="hypo-header">🧩 Hypo 1 — Habitual Phone Check (Voluntary Act?)</div>
+          <div class="hypo-body">
+            <div class="hypo-q">Jenny is driving down the interstate. Her phone buzzes and she looks over at it. She has a habit of looking at her phone every time it buzzes. With her eyes off the road, she crashes into a family of 4 and they are all injured. She claims it was an involuntary act. Result?</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-text">
+              <strong>Analysis (from Actus Reus slides):</strong><br><br>
+              Jenny's act of looking at the phone is NOT involuntary under MPC §2.01(2). MPC §2.01(2)(d) excludes bodily movements that are not a product of the effort or determination of the actor, "either conscious or <em>habitual</em>." A habit is explicitly called out — but the key is that a habitual act is still the product of prior choices and conditioning by the actor. Jenny formed the habit of looking at her phone. She chose to drive while having that habit. This is more like Decina: a voluntary prior act (forming the habit, deciding to drive) creates the risk of the harmful involuntary-seeming response. She cannot claim the act was involuntary.
+            </div>
+          </div>
+        </div>
+
+        <div class="hypo-box">
+          <div class="hypo-header">🧩 Hypo 2 — Package Into Fire (Mens Rea + Act)</div>
+          <div class="hypo-body">
+            <div class="hypo-q">Statute: punishes anyone who "purposely hides, destroys, or mars a book." D throws package into fire. Turns out the package included a book! What result?</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-text">
+              <strong>Analysis (from Prof. Liebman slides):</strong><br><br>
+              The <em>act</em> element is satisfied — D voluntarily threw the package into the fire. That is a voluntary, outward manifestation of a choice (MPC §2.01(1)).<br><br>
+              However, the <em>mens rea</em> element is not satisfied. The statute requires acting "purposely" — i.e., D's conscious object must be to hide, destroy, or mar a book (MPC §2.02(2)(a)). D did not know the package contained a book. D's purpose was to throw the package into the fire, not to destroy a book. No purposeful mens rea re: the book element → Not guilty under this statute.
+            </div>
+          </div>
+        </div>
+
+        <div class="hypo-box">
+          <div class="hypo-header">🧩 Hypo 3 — Martin Bouncer Variation</div>
+          <div class="hypo-body">
+            <div class="hypo-q">Martin got drunk and rowdy. A bouncer at a bar threw him out onto the street. He is charged with "drunk and disorderly in a public place." Does Martin v. State apply?</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-text">
+              <strong>JL Analysis (from class transcript):</strong><br><br>
+              Different from Martin — he got himself to the bar and put himself in a position where if he got drunk, it was foreseeable he'd be forced outside. So responsibility returns; the act requirement looks more like Powell/Decina/Grant. The key distinction from Martin (where the government forcibly moved him): here Martin's own voluntary acts (going to bar, drinking) predictably led to being thrown out. The causal chain is unbroken.
+            </div>
+          </div>
+        </div>
+
+        <div class="hypo-box">
+          <div class="hypo-header">🧩 Hypo 4 — Martin Repeat Arrests Variation</div>
+          <div class="hypo-body">
+            <div class="hypo-q">Same Martin facts, but imagine he had been arrested five times before for rowdiness at home and being taken to the street on the way to jail. Does he have a voluntariness defense now?</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-text">
+              <strong>JL Analysis (from class transcript):</strong><br><br>
+              That would also be different (again, more like Powell), because foreknowledge makes the outcome foreseeable, and the earlier drinking could count more as the responsible "setup" act. He has "very good reason to know" he'll end up on the street again. So voluntariness is established through prior knowledge of consequence, even if the police-transport itself remains the intervening act. The key distinction: now we can point to a moment where precautions were feasible and not taken.
+            </div>
+          </div>
+        </div>
+
+        <div class="hypo-box">
+          <div class="hypo-header">🧩 Hypo 5 — Powell TX Border Variation</div>
+          <div class="hypo-body">
+            <div class="hypo-q">Imagine that Powell went into a bar in eastern NM, on the border with west TX, got drunk losing control, then stumbled out the bar's side door onto a TX alley where he was arrested and charged with the Powell offense. Can Powell constitutionally be convicted?</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-text">
+              <strong>JL Answer (verbatim from class notes):</strong><br><br>
+              Yes, because he failed to take precautions against ending up in TX publicly drunk. He got himself to the bar, drank, and the stumbling into TX was foreseeable. This is consistent with Justice White's controlling opinion in Powell: even if he couldn't stop drinking, he could have taken precautions not to end up in a public place, whether in NM or TX.
+            </div>
+          </div>
+        </div>
+
+        <div class="hypo-box">
+          <div class="hypo-header">🧩 Hypo 6 — Grocery Store Drug Plant (Possession)</div>
+          <div class="hypo-body">
+            <div class="hypo-q">D is standing in line in the grocery store. Someone slips drugs into his pocket. (A) At this moment, is D in possession? (B) D then reaches into his pocket, notices it's drugs, and thinks "sweet, I'll hold on to these until my party." Is D in possession now?</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-text">
+              <strong>TA Analysis (from Criminal Law TA Review Session):</strong><br><br>
+              <strong>(A) No.</strong> MPC §2.01(4): possession is an act if the possessor knowingly procured or received the thing possessed, OR was aware of his control thereof for a sufficient period to have been able to terminate his possession. At the moment of the slip, D did not knowingly procure or receive the drugs — he has no knowledge. No act yet.<br><br>
+              <strong>(B) Yes.</strong> Now D discovers the drugs, has awareness of control, and chooses to keep them for a sufficient period during which he could have terminated possession (e.g., thrown them away, reported to store security). The mental state element (knowing) is now satisfied. He has possession as an act under MPC §2.01(4).
+            </div>
+          </div>
+        </div>
+
+        <div class="hypo-box">
+          <div class="hypo-header">🧩 Hypo 7 — Beardsley Incapacity Argument</div>
+          <div class="hypo-body">
+            <div class="hypo-q">Beardsley argues: "I couldn't call a doctor because I was drunk myself — I was incapacitated, so my failure to act was involuntary." How does Prof. Liebman respond?</div>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer ▼</button>
+            <div class="answer-text">
+              <strong>JL Response (verbatim from class transcript):</strong><br><br>
+              "I don't think it plays into the case very much at all because he was responsible for his incapacitation. So if that's his argument for why he should get out of it, it's not going to work because you open up the time frame and he caused it. So he brought her into the home. He was willing to commit adultery. He was willing to get her drunk or drink with her."<br><br>
+              In other words: voluntarily getting yourself incapacitated is itself a prior voluntary act. You cannot then claim the subsequent failure to act was involuntary.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 4: MPC VERBATIM -->
+      <div class="tab-panel" id="actus-mpc">
+
+        <div class="card peach">
+          <div class="card-title peach">📖 MPC Text — Verbatim</div>
+          <p style="font-size:0.82rem;color:var(--text-light)">Exact Model Penal Code text. The MPC is the "bible" of this course. Only NH has adopted in total, but almost all states have adopted provisions.</p>
+        </div>
+
+        <div class="mpc-block">
+          <div class="mpc-section">MPC §2.01 — Requirement of Voluntary Act; Omission as Basis of Liability; Possession as an Act</div>
+          <div class="mpc-text"><strong>(1)</strong> A person is not guilty of an offense unless his liability is based on conduct which includes a voluntary act or the omission to perform an act of which he is physically capable.
+
+<strong>(2)</strong> The following are not voluntary acts within the meaning of this section:
+<div class="mpc-sub">(a) reflex or convulsion;
+(b) bodily movement while unconscious or asleep;
+(c) conduct during hypnosis or resulting from hypnotic suggestion;
+(d) a bodily movement that otherwise is not a product of the effort or determination of the actor, either conscious or habitual.</div>
+
+<strong>(3)</strong> Liability for the commission of an offense may not be based on an omission unaccompanied by action unless:
+<div class="mpc-sub">(a) the omission is expressly made sufficient by the law defining the offense; or
+(b) a duty to perform the omitted act is otherwise imposed by law.</div>
+
+<strong>(4)</strong> Possession is an act, within the meaning of this Section, if the possessor knowingly procured or received the thing possessed or was aware of his control thereof for a sufficient period to have been able to terminate his possession.</div>
+        </div>
+
+        <div class="mpc-block">
+          <div class="mpc-section">MPC §1.13(5) — Definitions</div>
+          <div class="mpc-text">"conduct" means "an action or omission and its accompanying state of mind."</div>
+        </div>
+
+        <div class="mpc-block">
+          <div class="mpc-section">MPC §2.03 — Causal Relationship Between Conduct and Result (Preview)</div>
+          <div class="mpc-text"><strong>(1)</strong> Conduct is the cause of a result when:
+<div class="mpc-sub">(a) it is an antecedent but for which the result in question would not have occurred; and
+(b) the relationship between the conduct and result satisfies any additional causal requirements imposed by the Code or by the law defining the offense.</div>
+
+<strong>(2)</strong> When purposely or knowingly causing a particular result is an element of an offense, the element is not established if the actual result is not within the purpose or the contemplation of the actor unless . . . [see Causation topic].
+
+<strong>(3)</strong> When recklessly or negligently causing a particular result is an element of an offense, the element is not established if the actual result is not within the risk of which the actor is aware or, in the case of negligence, of which he should be aware unless . . . [see Causation topic].</div>
+        </div>
+
+        <div class="mpc-block">
+          <div class="mpc-section">Three Kinds of Acts — Prof. Liebman's Framework (from slides)</div>
+          <div class="mpc-text">1. A voluntary, outward manifestation of a choice more or less immediately to create a risk or harm targeted by the legislature — typically acts interfering with another's autonomy.
+
+2. An outward manifestation of a choice to become responsible for another person, followed by an omission to carry out that duty, creating the targeted risk or harm.
+
+3. A choice embedded in an earlier, more temporally remote, set of acts or omissions that predictably led to an involuntary-seeming harmful outcome [opening up the time frame].</div>
+        </div>
+
+        <div class="mpc-block">
+          <div class="mpc-section">Manslaughter-by-Omission Duties — Four (+ Possible Fifth) Sources</div>
+          <div class="mpc-text">1. Statutory duty of care for the victim
+2. Status relationship to the victim
+3. Contractual duty of care for the victim
+4. Voluntarily assumption of the care of a helpless victim, secluding the victim from others and keeping them from rendering aid
+
+[Possible 5th: crime, fraud, tort — Cali]</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showPage(page) {
+    // Hide all panels
+    document.getElementById('home-panel').style.display = 'none';
+    document.getElementById('actus-panel').style.display = 'none';
+
+    // Update nav
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    // Show requested
+    if (page === 'home') {
+      document.getElementById('home-panel').style.display = 'block';
+    } else if (page === 'actus') {
+      document.getElementById('actus-panel').style.display = 'block';
+    }
+
+    // Close sidebar on mobile
+    if (window.innerWidth <= 768) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  }
+
+  function switchTab(topic, tab) {
+    // Deactivate all tab buttons and panels for this topic
+    document.querySelectorAll(`#${topic}-panel .tab-btn`).forEach(b => b.classList.remove('active'));
+    document.querySelectorAll(`#${topic}-panel .tab-panel`).forEach(p => p.classList.remove('active'));
+
+    // Activate selected
+    document.querySelector(`#${topic}-panel .tab-btn[data-tab="${tab}"]`).classList.add('active');
+    document.getElementById(`${topic}-${tab}`).classList.add('active');
+  }
+
+  function toggleCase(box) {
+    box.classList.toggle('open');
+  }
+
+  function toggleAnswer(btn) {
+    const answer = btn.nextElementSibling;
+    answer.classList.toggle('visible');
+    btn.textContent = answer.classList.contains('visible') ? 'Hide Answer ▲' : 'Show Answer ▼';
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
